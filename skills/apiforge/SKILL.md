@@ -110,24 +110,30 @@ Do not print secret values. It is acceptable to identify a required variable by 
 
 Choose technology in this order: existing architecture, explicit developer requirements, dependency compatibility, project complexity, security, and maintainability. Do not force Express, MongoDB, or another preferred technology into a project. For example, inspect whether existing Next.js Route Handlers and Supabase capabilities already meet the need before proposing another server or auth system.
 
-The first fully validated reference target is Node.js + Express.js + MongoDB + REST. Other combinations are progressively supported and must not be represented as equally validated. Initial technology scope includes Node.js; Express.js and Next.js; REST and GraphQL; MongoDB, PostgreSQL, Supabase, and Firebase; JWT, sessions, Supabase Auth, and Firebase Auth; OpenAPI and Swagger; and Jest, Vitest, Supertest, Newman, and Playwright API testing. Select only the relevant tools already present or justified for the task. Do not install every listed tool.
+The first reference-and-fixture target is Node.js + Express.js + MongoDB + REST. Call this combination verified only to the degree supported by the fixture's actual checks and `validation/TRACEABILITY.md`. Other combinations are future scope and must not be represented as equally validated. Next.js, GraphQL, PostgreSQL, Supabase, Firebase, alternate auth systems, OpenAPI/Swagger tooling, and other test frameworks require their own references and validation before APIForge presents them as validated. Select only the relevant tools already present or justified for the task. Do not install every listed tool.
 
 Supabase and Firebase are backend platforms with their own auth, data-access, and security models. Evaluate their native patterns rather than treating them as interchangeable database drivers.
 
 ### Progressive disclosure
 
-Load a reference only when the task needs it and the file exists. Resolve these paths relative to this skill directory. The reference library is planned for a later phase and is not included yet. Never imply a listed file exists or has been consulted. If a needed reference is absent, follow this orchestrator, inspect project documentation and installed APIs, state the limitation, and proceed only where evidence is sufficient.
+Load only the references needed for the current task. Resolve links relative to this skill file. Existing-project conventions and explicit developer requirements take precedence where compatible. The Node + Express + MongoDB + REST documents are guidance for this stack, not an instruction to migrate unrelated projects to it.
 
-| Topic | Planned reference |
+| Need | Read these references |
 | --- | --- |
-| Architecture and project inspection | `references/architecture.md`, `references/project-detection.md` |
-| API contracts | `references/api-design.md`, `references/rest-api.md`, `references/graphql-api.md` |
-| Frameworks | `references/express.md`, `references/nextjs.md` |
-| Data platforms | `references/mongodb.md`, `references/postgresql.md`, `references/supabase.md`, `references/firebase.md` |
-| Security and identity | `references/authentication.md`, `references/security.md` |
-| Quality and delivery | `references/testing.md`, `references/verification.md`, `references/documentation.md`, `references/troubleshooting.md` |
+| Inspect a repository or make a stack/architecture decision | [`architecture/project-inspection.md`](references/architecture/project-inspection.md), then [`architecture/technology-selection.md`](references/architecture/technology-selection.md) as needed |
+| Design boundaries or select a proportionate folder layout | [`architecture/api-architecture.md`](references/architecture/api-architecture.md) |
+| Implement an Express 5 service | [`node-express/express-architecture.md`](references/node-express/express-architecture.md) |
+| Add routes, controllers, or versioned REST resources | [`node-express/routing-and-controllers.md`](references/node-express/routing-and-controllers.md), [`api-styles/rest.md`](references/api-styles/rest.md), and [`node-express/rest-api-design.md`](references/node-express/rest-api-design.md) |
+| Handle middleware and failures | [`node-express/middleware-and-error-handling.md`](references/node-express/middleware-and-error-handling.md) |
+| Validate request data | [`node-express/request-validation.md`](references/node-express/request-validation.md) |
+| Implement identity, role, or resource access | [`node-express/authentication-and-authorization.md`](references/node-express/authentication-and-authorization.md), plus [`node-express/security.md`](references/node-express/security.md) |
+| Integrate MongoDB/Mongoose | [`node-express/mongodb-integration.md`](references/node-express/mongodb-integration.md) |
+| Test or verify the reference stack | [`node-express/testing-and-verification.md`](references/node-express/testing-and-verification.md), [`quality/testing-checklist.md`](references/quality/testing-checklist.md), and [`validation/TRACEABILITY.md`](../../validation/TRACEABILITY.md) when evaluating fixture evidence |
+| Review security or production risks | [`quality/security-checklist.md`](references/quality/security-checklist.md), [`quality/production-readiness.md`](references/quality/production-readiness.md) |
 
-Do not create the reference library or reusable scripts/templates as part of using this core skill unless separately requested.
+Each reference identifies its version assumptions and links to authoritative documentation. Read only relevant files. Report which references were consulted when useful to the task. Treat recommendations as validated only to the degree recorded in `validation/TRACEABILITY.md` and supported by executed checks. Do not claim support for technologies that lack a developed reference and validation evidence.
+
+Do not create future technology references, scripts, or templates as part of an API task unless separately requested.
 
 ## Engineering standards
 
@@ -185,5 +191,6 @@ Every completed task report must include:
 5. Tests and checks executed with exact outcomes.
 6. Verification status using one of the four exact statuses above.
 7. Known limitations and remaining work.
+8. Relevant APIForge references consulted when reference-guided implementation or verification was performed.
 
 Include only facts supported by inspection or execution. If work was blocked or failed, identify what was completed and what remains. Do not report `COMPLETED` as a state when the outcome remains blocked or failed.

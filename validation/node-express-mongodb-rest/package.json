@@ -1,0 +1,32 @@
+{
+  "name": "apiforge-node-express-mongodb-rest-validation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Disposable APIForge reference-validation fixture",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/http.test.js",
+    "test:integration": "node --test tests/api.test.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/routes/auth.js && node --check src/routes/notes.js && node --check src/middleware/authenticate.js && node --check tests/http.test.js && node --check tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^12.1.0",
+    "supertest": "^7.1.4"
+  }
+}
